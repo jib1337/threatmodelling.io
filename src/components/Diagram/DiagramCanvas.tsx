@@ -32,6 +32,7 @@ import LabeledEdge from './LabeledEdge';
 import NodePropertiesPanel from '../Sidebar/NodePropertiesPanel';
 import BoundaryPropertiesPanel from '../Sidebar/BoundaryPropertiesPanel';
 import { findBoundaryAtPosition, getNodeCenterPosition, calculateRelativePosition, calculateAbsolutePosition } from '../../utils/boundaryUtils';
+import { Download } from 'lucide-react';
 import './DiagramCanvas.css';
 
 const nodeTypes = {
@@ -822,7 +823,8 @@ export default function DiagramCanvas() {
             disabled={allNodes.length === 0}
             title="Export as PNG"
           >
-            📷 PNG
+            <Download size={14} aria-hidden="true" />
+            PNG
           </button>
           <button
             className="export-button"
@@ -830,7 +832,8 @@ export default function DiagramCanvas() {
             disabled={allNodes.length === 0}
             title="Export as SVG"
           >
-            🖼️ SVG
+            <Download size={14} aria-hidden="true" />
+            SVG
           </button>
         </Panel>
       </ReactFlow>

@@ -307,8 +307,8 @@
 .export-button {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 6px;
@@ -321,6 +321,16 @@
 .export-button:hover:not(:disabled) {
   background: var(--bg-tertiary);
   border-color: var(--accent-blue);
+}
+
+.export-button svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.export-button:hover:not(:disabled) svg {
+  color: var(--accent);
 }
 
 .export-button:disabled {
