@@ -73,16 +73,14 @@
   flex-shrink: 0;
   overflow-y: auto;
   border-right: 1px solid var(--border-color);
-  padding: 6px;
 }
 
 .sample-card {
   display: flex;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  padding: 10px 16px;
+  border: none;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.2s;
   background: transparent;
   width: 100%;
   text-align: left;
@@ -90,13 +88,21 @@
   font-family: inherit;
 }
 
+.sample-card + .sample-card {
+  border-top: 1px solid var(--border-color);
+}
+
 .sample-card:hover {
   background: var(--bg-tertiary);
 }
 
 .sample-card.selected {
-  background: var(--bg-tertiary);
-  border-color: var(--accent-blue);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.sample-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .sample-card-name {
