@@ -1,12 +1,21 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useModel, useDiagramState } from '../../context/ThreatModelContext';
-import { SAMPLE_ARCHITECTURES } from '../../data/samples';
+import { SAMPLE_ARCHITECTURES, type SampleArchitecture } from '../../data/samples';
+import { getSelectableProviders, providerFromTechId } from '../../data';
+import { PROVIDER_LABELS, type CloudProvider } from '../../data/schema';
 import ConfirmDeleteModal from '../ConfirmDeleteModal/ConfirmDeleteModal';
+import ProviderIcon from '../ProviderIcon';
 import './SamplesModal.css';
 
 interface SamplesModalProps {
   isOpen: boolean;
   onClose: () => void;
+}
+
+// Derived from the model's nodes rather than index.json's providerTag
+function getSampleProviders(sample: SampleArchitecture): CloudProvider[] {
+  const used = new Set(sample.data.nodes.map(n => providerFromTechId(n.technologyId)));
+  return getSelectableProviders().filter(p => used.has(p));
 }
 
 export default function SamplesModal({ isOpen, onClose }: SamplesModalProps) {
@@ -77,6 +86,14 @@ export default function SamplesModal({ isOpen, onClose }: SamplesModalProps) {
 
             <div className="sample-detail">
               <h3 className="sample-detail-name">{selected.name}</h3>
+              <ul className="sample-providers" aria-label="Providers in this sample">
+                {getSampleProviders(selected).map(provider => (
+                  <li key={provider} className="sample-provider">
+                    <ProviderIcon provider={provider} size="small" />
+                    {PROVIDER_LABELS[provider]}
+                  </li>
+                ))}
+              </ul>
               <p className="sample-detail-description">{selected.description}</p>
               <button className="sample-load-button" onClick={handleLoad}>
                 Load Sample
