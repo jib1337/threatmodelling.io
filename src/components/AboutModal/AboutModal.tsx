@@ -709,11 +709,7 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
               <h3>Contact</h3>
               <p>
                 Created and maintained by <a href="https://www.linkedin.com/in/jack-nelson-0000/">
-                  <strong>Jack Nelson</strong>
-              </a>.
-              </p>
-              <p>
-                Have questions, feedback, or want to contribute? Get in touch:
+                  <strong>Jack Nelson</strong></a>. Have questions, feedback, or want to contribute? Get in touch:
               </p>
 
               <div className="contact-links">

@@ -501,7 +501,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 7px 14px;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -605,7 +605,7 @@ kbd {
   }
 
   .contact-link {
-    padding: 10px 14px;
+    padding: 6px 12px;
     font-size: 13px;
   }
 }
