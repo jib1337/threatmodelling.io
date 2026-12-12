@@ -11,7 +11,7 @@
  *   accent    interaction: selection, focus, links, active inputs
  *   protect   private zones, pathway mitigations, mitigated threats
  *   exposed   public zones
- *   provider  brand stripes on nodes and palette headers
+ *   provider  brand stripes on nodes
  *
  * Don't reach for a hex value in a component stylesheet; add or reuse a token
  * here. Translucent variants are derived with color-mix() from these tokens.
